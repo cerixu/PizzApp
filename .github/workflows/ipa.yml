@@ -10,10 +10,6 @@ jobs:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
-      - name: Restore app sources
-        run: |
-          test -f PizzApp.zip
-          unzip -oq PizzApp.zip -d .
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Run calculation tests
