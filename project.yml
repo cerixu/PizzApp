@@ -1,23 +1,19 @@
 name: PizzaLab
 options:
-  deploymentTarget:
-    iOS: "26.0"
+  deploymentTarget: {iOS: "26.0"}
 targets:
   PizzaLab:
     type: application
     platform: iOS
-    sources:
-      - Sources
-      - Shared
+    sources: [Sources, Shared]
     dependencies:
       - target: PizzaLabWidget
-        embed: true
     info:
       path: Sources/Info.plist
       properties:
         CFBundleDisplayName: PizzApp
-        CFBundleShortVersionString: "$(MARKETING_VERSION)"
-        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         NSSupportsLiveActivities: true
         NSAlarmKitUsageDescription: PizzApp ustawia alarmy dla etapów ciasta.
@@ -31,15 +27,13 @@ targets:
   PizzaLabWidget:
     type: app-extension
     platform: iOS
-    sources:
-      - Widget
-      - Shared
+    sources: [Widget, Shared]
     info:
       path: Widget/Info.plist
       properties:
         CFBundleDisplayName: PizzApp
-        CFBundleShortVersionString: "$(MARKETING_VERSION)"
-        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
