@@ -11,6 +11,7 @@ targets:
       - Shared
     dependencies:
       - target: PizzaLabWidget
+        embed: true
     info:
       path: Sources/Info.plist
       properties:
